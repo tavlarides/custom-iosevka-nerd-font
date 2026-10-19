@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 env:
-  FONT_NAME: afio
+  FONT_NAME: Tasevka
 
 jobs:
   build:
