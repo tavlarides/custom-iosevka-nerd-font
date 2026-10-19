@@ -1,106 +1,91 @@
-[buildPlans.afio]
-family = "afio"
-spacing = "term"
+[buildPlans.Tasevka]
+family = "Tasevka"
+spacing = "normal"
 serifs = "sans"
 noCvSs = true
 exportGlyphNames = false
 
-[buildPlans.afio.variants.design]
-f = "flat-hook-serifless-crossbar-at-x-height"
-i = "serifed-asymmetric"
-l = "serifed-semi-tailed"
-m = "short-leg-serifless"
-zero = "dotted"
-nine = "open-contour"
-asterisk = "hex-low"
-percent = "dots"
-tittle = "square"
-at = "fourfold-solid-inner-tall"
-cyrl-em = "hanging-serifless"
+[buildPlans.Tasevka.variants.design]
+two = "curly-neck-serifless"
+three = "two-arcs"
+four = "closed-non-crossing-serifless"
+five = "upright-arched-serifless"
+seven = "straight-serifless-crossbar"
+eight = "two-circles"
+zero = "slashed"
+capital-a = "round-top-serifless"
+capital-b = "standard-interrupted-serifless"
+capital-g = "toothless-rounded-serifless-hooked"
+capital-i = "short-serifed"
+capital-j = "serifed"
+capital-k = "curly-serifless"
+capital-m = "slanted-sides-hanging-serifless"
+capital-p = "open-serifless"
+capital-q = "crossing-baseline"
+capital-r = "curly-open-serifless"
+capital-v = "curly-serifless"
+capital-w = "curly-serifless"
+capital-x = "curly-serifless"
+capital-y = "curly-serifless"
+capital-z = "curly-serifless"
+a = "single-storey-serifless"
+b = "toothless-rounded-serifless"
+d = "toothless-rounded-serifless"
+f = "narrow-extended-crossbar-at-half-ascender-height"
+g = "single-storey-flat-hook-earless-rounded"
+i = "serifless"
+j = "serifless"
+k = "curly-serifless"
+l = "tailed-serifed"
+m = "earless-corner-double-arch-serifless"
+n = "earless-corner-straight-serifless"
+p = "earless-rounded-serifless"
+q = "earless-rounded-straight-serifless"
+r = "compact-serifless"
+t = "bent-hook"
+u = "toothless-corner-serifless"
+v = "curly-serifless"
+w = "curly-serifless"
+x = "curly-serifless"
+y = "cursive-serifless"
+z = "curly-serifless"
 
-[buildPlans.afio.slopes.Upright]
+[buildPlans.Tasevka.ligations]
+inherits = "dlig"
+
+[buildPlans.Tasevka.weights.Regular]
+shape = 400
+menu = 400
+css = 400
+
+[buildPlans.Tasevka.weights.Thin]
+shape = 100
+menu = 100
+css = 100
+
+[buildPlans.Tasevka.weights.ExtraLight]
+shape = 200
+menu = 200
+css = 200
+
+[buildPlans.Tasevka.weights.Light]
+shape = 300
+menu = 300
+css = 300
+
+[buildPlans.Tasevka.widths.Normal]
+shape = 500
+menu = 5
+css = "normal"
+
+[buildPlans.Tasevka.slopes.Upright]
 angle = 0
 shape = "upright"
 menu = "upright"
 css = "normal"
 
-# [buildPlans.afio.slopes.oblique]
-# angle = 9.4
-# shape = "oblique"
-# menu = "oblique"
-# css = "oblique"
-
-###################################################################################################
-# Override default building weights
-# When buildPlans.<plan name>.weights is absent, all weights would built and mapped to
-# default values.
-# IMPORTANT : Currently "menu" and "css" property only support numbers between 0 and 1000.
-#             and "shape" properly only supports number between 100 and 900 (inclusive).
-#             If you decide to use custom weights you have to define all the weights you
-#             plan to use otherwise they will not be built.
-[buildPlans.afio.weights.light]
-shape = 200
-menu  = 300
-css   = 300
-
-[buildPlans.afio.weights.regular]
-shape = 300
-menu  = 400
-css   = 400
-
-[buildPlans.afio.weights.medium]
-shape = 400
-menu  = 500
-css   = 500
-
-[buildPlans.afio.weights.bold]
-shape = 500
-menu  = 700
-css   = 700
-
-# End weight section
-###################################################################################################
-
-###################################################################################################
-# Override default building slant sets
-# Format: <upright|italic|oblique> = <"normal"|"italic"|"oblique">
-# When this section is absent, all slants would be built.
-
-[buildPlans.afio.slants]
-upright = "normal"
-# italic = "italic"
-# oblique = "oblique"
-
-# End slant section
-###################################################################################################
-
-###################################################################################################
-# Override default building widths
-# When buildPlans.<plan name>.widths is absent, all widths would built and mapped to
-# default values.
-# IMPORTANT : Currently "shape" property only supports integers between 3 and 9 (inclusive), while
-#             "menu" only supports integers between 1 and 9 (inclusive).
-#             If you decide to use custom widths you have to define all the widths you
-#             plan to use otherwise they will not be built.
-
-[buildPlans.afio.widths.normal]
-shape = 540        # Width grade of glyph shapes. NOT actual character width.
-menu  = 5          # Width grade for the font's names. NOT actual character width.
-css   = "normal"   # "font-stretch' property of webfont CSS.
-
-###################################################################################################
-# Metric overrides
-# Certain metrics like line height (leading) could be overridden in your build plan file.
-# Edit the values to change the metrics. Remove this section when overriding is not needed.
-
-# [buildPlans.afio.metric-override]
-# leading = 1250
-# winMetricAscenderPad = 0
-# winMetricDescenderPad = 0
-# powerlineScaleY = 1
-# powerlineScaleX = 1
-# powerlineShiftY = 0
-# powerlineShiftX = 0
-
-# End metric override section
-###################################################################################################
+[buildPlans.Tasevka.slopes.Italic]
+angle = 9.4
+shape = "italic"
+menu = "italic"
+css = "italic"
