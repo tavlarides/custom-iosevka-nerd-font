@@ -2,17 +2,19 @@
 family = "Tasevka"
 spacing = "normal"
 serifs = "sans"
-noCvSs = true
-exportGlyphNames = false
+noCvSs = false
+exportGlyphNames = true
 
 [buildPlans.Tasevka.variants.design]
+one = "no-base"
 two = "curly-neck-serifless"
 three = "two-arcs"
 four = "closed-non-crossing-serifless"
 five = "upright-arched-serifless"
-seven = "straight-serifless-crossbar"
+seven = "bend-serifless"
 eight = "two-circles"
-zero = "slashed"
+nine = "straight-bar"
+zero = "oval-slashed-cutout"
 capital-a = "round-top-serifless"
 capital-b = "standard-interrupted-serifless"
 capital-g = "toothless-rounded-serifless-hooked"
@@ -49,6 +51,20 @@ w = "curly-serifless"
 x = "curly-serifless"
 y = "cursive-serifless"
 z = "curly-serifless"
+tilde = "low"
+asterisk = "turn-hex-low"
+underscore = "low"
+ascii-grave = "raised-inverse-comma"
+ascii-single-quote = "raised-comma"
+brace = "curly-flat-boundary"
+number-sign = "upright"
+at = "threefold"
+dollar = "slanted-open-cap"
+bar = "natural-slope"
+question = "smooth"
+lig-ltgteq = "slanted"
+lig-equal-chain = "without-notch"
+lig-hyphen-chain = "without-notch"
 
 [buildPlans.Tasevka.ligations]
 inherits = "dlig"
@@ -72,11 +88,6 @@ css = 200
 shape = 300
 menu = 300
 css = 300
-
-[buildPlans.Tasevka.widths.Normal]
-shape = 500
-menu = 5
-css = "normal"
 
 [buildPlans.Tasevka.slopes.Upright]
 angle = 0
