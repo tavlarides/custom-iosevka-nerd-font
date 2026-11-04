@@ -16,7 +16,7 @@
    - Finds the RC pre-release matching the PR head commit SHA
    - Downloads artifacts from the pre-release
    - Creates a final tag `v0.0.18` on the merge commit
-   - Renames the ZIP to `afio-0.0.18.zip` and publishes a GitHub Release
+   - Renames the ZIP to `Tasevka-0.0.18.zip` and publishes a GitHub Release
    - Re-tags the Docker image with the version and `latest`
 
 No rebuild happens on merge. All artifacts are reused from the pre-release.
@@ -32,4 +32,16 @@ The PR body is used as release notes throughout the pipeline:
 
 ## Fork builds
 
-Every push to `main` in a fork runs `fork-release.yaml` and publishes a numbered build (e.g. `build-42.1`) marked **Latest**, with `afio-latest.zip` attached. Edit the config in GitHub and commit to `main`; no PR or registry setup is needed. Enable Actions in the fork if prompted. The original repository skips this workflow.
+Every push to `main` in a fork runs `fork-release.yaml` and publishes a numbered build (e.g. `build-42.1`) marked **Latest**, with `Tasevka-latest.zip` attached. Edit the config in GitHub and commit to `main`; no PR or registry setup is needed. Enable Actions in the fork if prompted. The original repository skips this workflow.
+
+
+## Homebrew tap
+
+The tap target is `tavlarides/homebrew-tap` (it must exist before publishing).
+Run `./homebrew/update-tap.sh` to publish the latest release, or pass a release tag
+such as `build-5.1`. This command clones the tap, generates `Casks/font-tasevka.rb`,
+commits it, and pushes it. It requires `gh`, Git, Python, and write access to the tap.
+The cask pins the release tag and SHA-256 and installs every TTF in the archive.
+It supports both fork build archives and versioned release archives.
+
+Once published, install with `brew install --cask tavlarides/tap/font-tasevka`.

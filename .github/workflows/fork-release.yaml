@@ -14,6 +14,7 @@ permissions:
 
 env:
   FONT_NAME: Tasevka
+  FONT_NAMES: Tasevka TasevkaThin
 
 jobs:
   build:
@@ -29,7 +30,7 @@ jobs:
         with:
           context: .
           load: true
-          tags: afio-builder:local
+          tags: tasevka-builder:local
           cache-from: type=gha,scope=fork-builder
           cache-to: type=gha,scope=fork-builder,mode=max
 
@@ -43,7 +44,7 @@ jobs:
 
       - name: Build font
         env:
-          IMAGE_REF: afio-builder:local
+          IMAGE_REF: tasevka-builder:local
           VERDA_CACHE: .verda-cache
         run: ./build.sh
 

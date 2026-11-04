@@ -1,52 +1,74 @@
-# AFIO - Custom Iosevka Nerd Font
+# Tasevka - Custom Iosevka Nerd Font
 
-![Dark theme showcase](docs/imgs/generated/afio-showcase-dark-400.png)
+Tasevka is a fork of [custom-iosevka-nerd-font](https://github.com/awnion/custom-iosevka-nerd-font) by [awnion](https://github.com/awnion), the original author of this project's build tooling, release workflows, and AFIO font configuration. This fork builds on that work with the Tasevka name and custom glyph, weight, and italic settings.
+
+> Showcase images are inherited from the original font and need regeneration for Tasevka.
 
 <p align="right">More weight examples at the <a href="#examples">bottom of this page</a></p>
 
-## Why AFIO?
+## Why Tasevka?
 
 [Iosevka](https://typeof.net/Iosevka/) is one of the most customizable coding fonts out there: hundreds of glyph variants, adjustable spacing, weight, and width. **BUT** if you want Nerd Font icons (powerline symbols, devicons, file icons), you're stuck with the [prebuilt versions](https://github.com/ryanoasis/nerd-fonts) that ship a few default configurations. No custom glyphs, no weight tuning, no width control. Take it or leave it.
 
 This repo is two things in one:
 
-1. **AFIO: a ready-to-use font.** Just grab it from [releases](https://github.com/awnion/custom-iosevka-nerd-font/releases) and install. Hand-picked glyph variants, carefully tuned weights, 9000+ Nerd Font icons, all done for you. Details: [Use AFIO as-is](#use-afio)
+1. **Tasevka: a ready-to-use font.** Just grab it from [releases](https://github.com/tavlarides/custom-iosevka-nerd-font/releases) and install. Hand-picked glyph variants, carefully tuned weights, 9000+ Nerd Font icons, all done for you. Details: [Use Tasevka as-is](#use-Tasevka)
 
 2. **A template for building your own custom Iosevka + Nerd Font.** Fork this repo, edit `private-build-plans.toml` to your taste, push 🚀 and GitHub Actions will build and release your font automatically. No local setup needed 🤷 Details: [Build your own](#build-your-own)
 
 ---
 
-<a id="use-afio"></a>
+<a id="use-Tasevka"></a>
 
-## Use AFIO as-is
+## Use Tasevka as-is
 
 ### Install (macOS)
 
 ```bash
-brew install --cask awnion/tap/font-afio
+# Once tavlarides/homebrew-tap is published:
+brew install --cask tavlarides/tap/font-tasevka
 ```
 
 ### Install (manual)
 
-Grab the latest build from [releases](https://github.com/awnion/custom-iosevka-nerd-font/releases).
+Grab the latest build from [releases](https://github.com/tavlarides/custom-iosevka-nerd-font/releases).
 
 ### What's inside (very opinionated)
 
-- Custom glyph variants: `f` (flat-hook-serifless), `i` (serifed-asymmetric), `l` (serifed-semi-tailed), `m` (short-leg), `0` (dotted), `9` (open-contour), `*` (hex-low), `%` (dots), `@` (fourfold-solid-inner-tall), tittle (square)
-- Font weights: 300 (light), 400 (regular), 500 (medium), 700 (bold)
-- Bold shape weight is 500 (lighter than default bold)
-- No italic and oblique versions
-- Term spacing, sans serifs
-- Glyph shape width: 540
-- Roughly 3× smaller TTF files by omitting optional character variants and stylistic sets (`noCvSs = true`)
+- Custom glyph variants, including a single-storey `a` and `g`, curly diagonals, and a tall slashed `0`
+- Font weights: 100 (thin), 200 (extra light), 300 (light), 400 (regular)
+- Upright and italic styles (9.4°)
+- Terminal spacing, sans serifs
+- Optional character variants and stylistic sets enabled (`noCvSs = false`)
+- Glyph names exported
+- Normal and Extended widths for both Tasevka and TasevkaThin; Extended is 20% wider
+
+### TasevkaThin for editors without a weight selector
+
+The release ZIP also includes **TasevkaThin**, a separate family with lighter shapes
+mapped to the standard styles. Select `TasevkaThin` in Qt Creator or another editor:
+
+| Editor style | Glyph shape |
+|---|---|
+| Regular | ExtraLight (200) |
+| Bold | Light (300) |
+| Italic | ExtraLight Italic (200) |
+| Bold Italic | Light Italic (300) |
+
+The style metadata uses standard Regular (400) and Bold (700) weights so editors
+can select these styles normally. Glyph variants, terminal spacing, and ligatures
+match Tasevka. Both families can be installed together.
+
+For the wider versions, select **Tasevka Extended** or **TasevkaThin Extended**.
+Each width includes all configured weights and italic styles.
 
 ### vscode settings.json
 
 ```jsonc
 ...
-"editor.fontFamily": "afio",
+"editor.fontFamily": "Tasevka",
 "editor.fontLigatures": false,
-"editor.fontWeight": "500",
+"editor.fontWeight": "400",
 "editor.fontSize": 16,
 "editor.lineHeight": 21,
 ...
@@ -70,8 +92,8 @@ These character variants and stylistic sets are separate from ligatures. If your
 
 1. Click **Fork** on GitHub.
 2. Open the **Actions** tab in your fork and enable workflows if GitHub asks.
-3. Open `private-build-plans.toml`, click the pencil icon, change the settings, and choose **Commit directly to the main branch**. You can also replace the file with a build plan from the [Iosevka customizer](https://typeof.net/Iosevka/customizer); keep the plan key `afio`.
-4. Wait for **Fork release** to finish, then open **Releases → Latest** in your fork and download `afio-latest.zip`.
+3. Open `private-build-plans.toml`, click the pencil icon, change the settings, and choose **Commit directly to the main branch**. You can also replace the file with a build plan from the [Iosevka customizer](https://typeof.net/Iosevka/customizer); keep the plan key `Tasevka`.
+4. Wait for **Fork release** to finish, then open **Releases → Latest** in your fork and download `Tasevka-latest.zip`.
 
 **Example:** To enable optional character variants and stylistic sets, change this one line in `private-build-plans.toml` (roughly 3× larger total TTF size):
 
@@ -85,10 +107,15 @@ Every successful build from a push to `main` in a fork creates a numbered releas
 ### Option B: Local Docker build
 
 ```bash
-VERDA_CACHE=.verda-cache ./build.sh
+FONT_NAMES="Tasevka TasevkaThin" VERDA_CACHE=.verda-cache ./build.sh
 ```
 
-Fonts will be in `_output` dir.
+Fonts from both families will be in `_output`, bundled in one Tasevka ZIP. To build only
+the lighter family, run `FONT_NAME=TasevkaThin ./build.sh`.
+
+### Automatic upstream updates
+
+The **Update upstream inputs** GitHub Action checks Iosevka and Nerd Fonts weekly and opens a PR with updated versions and patcher assets. See [setup and review instructions](nerd/README.md#automatic-upstream-updates).
 
 ---
 
@@ -117,38 +144,40 @@ Unless you explicitly state otherwise, any contribution intentionally submitted 
 
 ## Examples
 
+These inherited previews show the original upstream design. Regenerate them with the Tasevka fonts before using them as visual references.
+
 ### Dark theme showcase
 
 #### 300
 
-![Dark theme showcase](docs/imgs/generated/afio-showcase-dark-300.png)
+![Dark theme showcase](docs/imgs/generated/tasevka-showcase-dark-300.png)
 
 #### 400
 
-![Dark theme showcase](docs/imgs/generated/afio-showcase-dark-400.png)
+![Dark theme showcase](docs/imgs/generated/tasevka-showcase-dark-400.png)
 
 #### 500
 
-![Dark theme showcase](docs/imgs/generated/afio-showcase-dark-500.png)
+![Dark theme showcase](docs/imgs/generated/tasevka-showcase-dark-500.png)
 
 #### 700
 
-![Dark theme showcase](docs/imgs/generated/afio-showcase-dark-700.png)
+![Dark theme showcase](docs/imgs/generated/tasevka-showcase-dark-700.png)
 
 ### Light theme showcase
 
 #### 300
 
-![Light theme showcase](docs/imgs/generated/afio-showcase-light-300.png)
+![Light theme showcase](docs/imgs/generated/tasevka-showcase-light-300.png)
 
 #### 400
 
-![Light theme showcase](docs/imgs/generated/afio-showcase-light-400.png)
+![Light theme showcase](docs/imgs/generated/tasevka-showcase-light-400.png)
 
 #### 500
 
-![Light theme showcase](docs/imgs/generated/afio-showcase-light-500.png)
+![Light theme showcase](docs/imgs/generated/tasevka-showcase-light-500.png)
 
 #### 700
 
-![Light theme showcase](docs/imgs/generated/afio-showcase-light-700.png)
+![Light theme showcase](docs/imgs/generated/tasevka-showcase-light-700.png)

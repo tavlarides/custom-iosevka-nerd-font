@@ -5,10 +5,25 @@ set -e
 export DOCKER_BUILDKIT=1
 
 BUILD_DIR=/build
-FONT_NAME=${FONT_NAME:-afio}
+FONT_NAME=${FONT_NAME:-Tasevka}
+# FONT_NAME names the combined ZIP; FONT_NAMES selects the build plans inside it.
+FONT_NAMES=${FONT_NAMES:-$FONT_NAME}
+read -r -a PLAN_NAMES <<< "$FONT_NAMES"
+BUILD_TARGETS=()
+for plan in "${PLAN_NAMES[@]}"; do
+    if [[ ! "$plan" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]]; then
+        echo "Invalid build plan name: $plan" >&2
+        exit 1
+    fi
+    BUILD_TARGETS+=("ttf::$plan")
+done
+if [ "${#BUILD_TARGETS[@]}" -eq 0 ]; then
+    echo "At least one build plan is required" >&2
+    exit 1
+fi
 BUILD_PLAN=${BUILD_PLAN:-private-build-plans.toml}
 OUTPUT_DIR=$(pwd)/_output
-IMAGE=${IMAGE:-ghcr.io/awnion/custom-iosevka-nerd-font}
+IMAGE=${IMAGE:-ghcr.io/tavlarides/custom-iosevka-nerd-font}
 IMAGE_REF=${IMAGE_REF:-}
 VERDA_CACHE=${VERDA_CACHE:-}
 
@@ -33,7 +48,7 @@ else
     echo "Using provided image: $IMAGE_REF"
 fi
 
-echo "Building font '$FONT_NAME' using plan '$BUILD_PLAN' ..."
+echo "Building fonts '$FONT_NAMES' using plan '$BUILD_PLAN' ..."
 
 CACHE_MOUNT=()
 if [ -n "$VERDA_CACHE" ]; then
@@ -62,6 +77,7 @@ fi
 
 docker run --rm "${TTY_ARGS[@]}" \
     -e FONT_NAME="$FONT_NAME" \
+    -e FONT_NAMES="$FONT_NAMES" \
     -e PATCH_JOBS \
     -v "$OUTPUT_DIR":/output \
     -v "$(pwd)/$BUILD_PLAN":${BUILD_DIR}/iosevka/private-build-plans.toml:ro \
@@ -71,6 +87,6 @@ docker run --rm "${TTY_ARGS[@]}" \
         if [ ! -f .build/.verda-build-journal ] && [ -d .build-seed ]; then \
             mkdir -p .build && cp -a .build-seed/. .build/; \
         fi && \
-        time bun run build -- ttf::${FONT_NAME} && \
+        time bun run build -- ${BUILD_TARGETS[*]} && \
         cd ${BUILD_DIR} && \
         time python3 nerd-patcher.py"

@@ -69,7 +69,7 @@ def parse_args():
     )
     parser.add_argument("fonts", nargs="+", type=Path)
     parser.add_argument("--build-plan", type=Path, help="Iosevka build plan TOML file.")
-    parser.add_argument("--plan", default="afio", help="Build plan key (default: afio).")
+    parser.add_argument("--plan", default="Tasevka", help="Build plan key (default: Tasevka).")
     parser.add_argument(
         "--feature",
         action="append",

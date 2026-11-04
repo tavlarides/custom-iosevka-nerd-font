@@ -48,12 +48,18 @@ def patch_fonts(index, ttf_file):
 def main():
     build_dir = environ.get("BUILD_DIR", "/build")
     output_dir = environ.get("OUTPUT_DIR", "/output")
-    font_name = environ.get("FONT_NAME", "afio")
+    font_name = environ.get("FONT_NAME", "Tasevka")
 
-    ttf_dir = path.join(build_dir, f"iosevka/dist/{font_name}/TTF")
-    ttf_files = glob.glob(f"{ttf_dir}/*.ttf", recursive=True)
-    if not ttf_files:
-        raise RuntimeError(f"No TTF files found in {ttf_dir}")
+    font_names = environ.get("FONT_NAMES", font_name).split()
+    if not font_names:
+        raise ValueError("At least one build plan is required")
+    ttf_files = []
+    for name in dict.fromkeys(font_names):
+        ttf_dir = path.join(build_dir, f"iosevka/dist/{name}/TTF")
+        files = sorted(glob.glob(f"{ttf_dir}/*.ttf"))
+        if not files:
+            raise RuntimeError(f"No TTF files found in {ttf_dir}")
+        ttf_files.extend(files)
 
     workers = int(environ.get("PATCH_JOBS", os.cpu_count() or 1))
     if workers < 1:

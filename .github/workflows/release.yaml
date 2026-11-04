@@ -17,7 +17,7 @@ permissions:
 env:
   REGISTRY: ghcr.io
   IMAGE: ghcr.io/${{ github.repository }}
-  FONT_NAME: afio
+  FONT_NAME: Tasevka
 
 jobs:
   release:

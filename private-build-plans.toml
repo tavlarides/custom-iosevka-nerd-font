@@ -1,6 +1,6 @@
 [buildPlans.Tasevka]
 family = "Tasevka"
-spacing = "normal"
+spacing = "term"
 serifs = "sans"
 noCvSs = false
 exportGlyphNames = true
@@ -89,6 +89,17 @@ shape = 300
 menu = 300
 css = 300
 
+# Both widths are also inherited by TasevkaThin.
+[buildPlans.Tasevka.widths.Normal]
+shape = 500
+menu = 5
+css = "normal"
+
+[buildPlans.Tasevka.widths.Extended]
+shape = 600
+menu = 7
+css = "expanded"
+
 [buildPlans.Tasevka.slopes.Upright]
 angle = 0
 shape = "upright"
@@ -100,3 +111,28 @@ angle = 9.4
 shape = "italic"
 menu = "italic"
 css = "italic"
+
+# A separate family for editors that only offer Regular/Bold/Italic styles.
+# Keep the glyph design, widths, and slopes aligned with Tasevka.
+[buildPlans.TasevkaThin]
+family = "TasevkaThin"
+spacing = "term"
+serifs = "sans"
+noCvSs = false
+exportGlyphNames = true
+variants.inherits = "buildPlans.Tasevka"
+widths.inherits = "buildPlans.Tasevka"
+slopes.inherits = "buildPlans.Tasevka"
+
+[buildPlans.TasevkaThin.ligations]
+inherits = "dlig"
+
+[buildPlans.TasevkaThin.weights.Regular]
+shape = 200
+menu = 400
+css = 400
+
+[buildPlans.TasevkaThin.weights.Bold]
+shape = 300
+menu = 700
+css = 700

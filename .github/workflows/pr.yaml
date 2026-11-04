@@ -14,7 +14,8 @@ permissions:
 env:
   REGISTRY: ghcr.io
   IMAGE: ghcr.io/${{ github.repository }}
-  FONT_NAME: afio
+  FONT_NAME: Tasevka
+  FONT_NAMES: Tasevka TasevkaThin
 
 jobs:
   wrapper-tests:
@@ -142,13 +143,13 @@ jobs:
           file: Dockerfile.showcase
           platforms: linux/amd64
           load: true
-          tags: afio-showcase:ci
+          tags: tasevka-showcase:ci
           cache-from: type=gha,scope=showcase
           cache-to: type=gha,scope=showcase,mode=max
 
       - name: Generate showcase PNGs
         env:
-          SHOWCASE_IMAGE: afio-showcase:ci
+          SHOWCASE_IMAGE: tasevka-showcase:ci
         run: python3 src/generate_showcase_matrix.py --font-dir _fonts --output-dir _generated
 
       - name: Install imagemagick
