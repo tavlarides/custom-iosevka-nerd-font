@@ -25,7 +25,7 @@ This repo is two things in one:
 ### Install (macOS)
 
 ```bash
-# Once tavlarides/homebrew-tap is published:
+brew tap tavlarides/tap
 brew install --cask tavlarides/tap/font-tasevka
 ```
 
