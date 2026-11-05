@@ -20,6 +20,8 @@ jobs:
   build:
     if: github.event.repository.fork == true && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.publish.outputs.tag }}
     steps:
       - uses: actions/checkout@v6
 
@@ -49,6 +51,7 @@ jobs:
         run: ./build.sh
 
       - name: Publish latest build
+        id: publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -72,6 +75,7 @@ jobs:
             --title "Latest build ${BUILD_NUMBER}" \
             --latest \
             --notes-file /tmp/release-notes.md
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Upload patch logs on failure
         if: failure()
@@ -80,3 +84,29 @@ jobs:
           name: patch-logs
           path: _output/patch.*.log
           if-no-files-found: ignore
+
+  update-tap:
+    needs: build
+    if: github.repository == 'tavlarides/custom-iosevka-nerd-font'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Update Homebrew tap
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
+          PYTHON: python3
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::HOMEBREW_TAP_TOKEN is not configured; skipping tap update."
+            exit 0
+          fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git --hostname github.com
+          ./homebrew/update-tap.sh "$RELEASE_TAG"

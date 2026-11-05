@@ -104,10 +104,17 @@ These character variants and stylistic sets are separate from ligatures. If your
 
 Every successful build from a push to `main` in a fork creates a numbered release (e.g. `build-42.1`) marked **Latest**. This does not run in the original repository. You can also run or disable **Fork release** from the Actions tab.
 
-The Homebrew tap is updated separately. After the release finishes, run
-`PYTHON=python3 ./homebrew/update-tap.sh` to publish a cask containing every TTF
-in that release, including TasevkaThin. The cask stays on its previous release
-until this script runs.
+After a successful **Fork release**, the **update-tap** job updates
+`tavlarides/homebrew-tap` to that exact release, including every TTF from both
+families. To enable it, add an Actions repository secret named
+`HOMEBREW_TAP_TOKEN` in this font repository. Use a fine-grained personal access
+token with access to `tavlarides/homebrew-tap` and **Contents: Read and write**.
+The default `GITHUB_TOKEN` cannot push to a separate repository. Without the
+secret, the job warns and skips the tap update; the font release still succeeds.
+This automatic update only runs in `tavlarides/custom-iosevka-nerd-font`.
+
+To update the tap manually after any release, run
+`PYTHON=python3 ./homebrew/update-tap.sh`.
 
 ### Option B: Local Docker build
 
