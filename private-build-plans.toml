@@ -89,16 +89,10 @@ shape = 300
 menu = 300
 css = 300
 
-# Both widths are also inherited by TasevkaThin.
 [buildPlans.Tasevka.widths.Normal]
-shape = 500
+shape = 600
 menu = 5
 css = "normal"
-
-[buildPlans.Tasevka.widths.Extended]
-shape = 600
-menu = 7
-css = "expanded"
 
 [buildPlans.Tasevka.slopes.Upright]
 angle = 0

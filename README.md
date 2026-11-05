@@ -41,7 +41,7 @@ Grab the latest build from [releases](https://github.com/tavlarides/custom-iosev
 - Terminal spacing, sans serifs
 - Optional character variants and stylistic sets enabled (`noCvSs = false`)
 - Glyph names exported
-- Normal and Extended widths for both Tasevka and TasevkaThin; Extended is 20% wider
+- One width for both Tasevka and TasevkaThin (shape 600, with normal-width style metadata)
 
 ### TasevkaThin for editors without a weight selector
 
@@ -59,8 +59,8 @@ The style metadata uses standard Regular (400) and Bold (700) weights so editors
 can select these styles normally. Glyph variants, terminal spacing, and ligatures
 match Tasevka. Both families can be installed together.
 
-For the wider versions, select **Tasevka Extended** or **TasevkaThin Extended**.
-Each width includes all configured weights and italic styles.
+Both families use the same width, with upright and italic styles. There is no
+separate Extended family in the current build plan.
 
 ### vscode settings.json
 
@@ -103,6 +103,11 @@ These character variants and stylistic sets are separate from ligatures. If your
 ```
 
 Every successful build from a push to `main` in a fork creates a numbered release (e.g. `build-42.1`) marked **Latest**. This does not run in the original repository. You can also run or disable **Fork release** from the Actions tab.
+
+The Homebrew tap is updated separately. After the release finishes, run
+`PYTHON=python3 ./homebrew/update-tap.sh` to publish a cask containing every TTF
+in that release, including TasevkaThin. The cask stays on its previous release
+until this script runs.
 
 ### Option B: Local Docker build
 
