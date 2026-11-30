@@ -1,6 +1,6 @@
 # Updating Tasevka and its upstream inputs
 
-Pinned upstream inputs: Nerd Fonts **3.5.1**, Iosevka **34.9.1**. Bun is pinned separately in the root `Dockerfile`.
+Pinned upstream inputs: Nerd Fonts **3.5.1**, Iosevka **34.9.2**. Bun is pinned separately in the root `Dockerfile`.
 
 1. Check releases of [Iosevka](https://github.com/be5invis/Iosevka/releases), [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts/releases), and [Bun](https://github.com/oven-sh/bun/releases). Update Iosevka and Bun versions in the root `Dockerfile`; keep the custom design in `private-build-plans.toml`.
 2. From the repository root, run `./nerd/download_glyphs.sh` (uses `nerd/VERSION`; pass an explicit version to update the pin). This imports the official `FontPatcher.zip`: patcher, Python helpers, glyph names, and icon sets together. Keep upstream code unchanged; project-specific behavior belongs in `src/nerd-patcher.py`. This maintenance guide stays in `nerd/README.md`; the refresh replaces `nerd/glyphs/README.md` with the upstream documentation.
