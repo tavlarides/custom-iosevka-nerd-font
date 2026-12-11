@@ -113,6 +113,13 @@ The default `GITHUB_TOKEN` cannot push to a separate repository. Without the
 secret, the job warns and skips the tap update; the font release still succeeds.
 This automatic update only runs in `tavlarides/custom-iosevka-nerd-font`.
 
+The token currently has a **90-day expiration**. Before it expires, renew or
+replace it in [GitHub's fine-grained token settings](https://github.com/settings/personal-access-tokens)
+and update the `HOMEBREW_TAP_TOKEN` value in this repository's
+[Actions secrets](https://github.com/tavlarides/custom-iosevka-nerd-font/settings/secrets/actions).
+An expired token causes the tap-update job to fail; the published font release
+remains available.
+
 To update the tap manually after any release, run
 `PYTHON=python3 ./homebrew/update-tap.sh`.
 

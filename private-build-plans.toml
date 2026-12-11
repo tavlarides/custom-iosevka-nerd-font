@@ -68,6 +68,7 @@ lig-hyphen-chain = "without-notch"
 
 [buildPlans.Tasevka.ligations]
 inherits = "dlig"
+enables = ["eqeqeq"]
 
 [buildPlans.Tasevka.weights.Regular]
 shape = 400
@@ -120,6 +121,7 @@ slopes.inherits = "buildPlans.Tasevka"
 
 [buildPlans.TasevkaThin.ligations]
 inherits = "dlig"
+enables = ["eqeqeq"]
 
 [buildPlans.TasevkaThin.weights.Regular]
 shape = 200
