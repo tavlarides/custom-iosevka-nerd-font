@@ -3,7 +3,7 @@
 ARG BUILD_DIR=/build
 
 # Check https://github.com/be5invis/Iosevka/releases for font version
-ARG IOSEVKA_VERSION=34.9.2
+ARG IOSEVKA_VERSION=34.10.0
 
 ################################################################
 
